@@ -1,0 +1,237 @@
+﻿<UserControl x:Class="YurtOtomasyonu.WPF.Views.AdminViews.OgrenciYonetimView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Margin="32,28,32,28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Başlık satırı -->
+        <Grid Grid.Row="0">
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Öğrenci Yönetimi" Style="{StaticResource PageTitle}"/>
+                <TextBlock Text="Yurttaki tüm öğrencileri görüntüle ve yönet"
+                           Foreground="{StaticResource TextSecondary}"
+                           FontSize="13" Margin="0,4,0,0"/>
+            </StackPanel>
+            <Button Content="+ Yeni Öğrenci"
+                    Style="{StaticResource PrimaryButton}"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Padding="20,10"
+                    Click="BtnYeniOgrenci_Click"/>
+        </Grid>
+
+        <!-- Arama -->
+        <Border Grid.Row="2"
+                Background="{StaticResource BgCard}"
+                BorderBrush="{StaticResource Border}"
+                BorderThickness="1" CornerRadius="12"
+                Padding="16,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="280"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="🔍" FontSize="15"
+                           VerticalAlignment="Center"
+                           Foreground="{StaticResource TextMuted}"/>
+
+                <TextBox Grid.Column="2"
+                         Style="{StaticResource ModernTextBox}"
+                         Text="{Binding AramaTerimi, UpdateSourceTrigger=PropertyChanged}"
+                         Height="36"/>
+
+                <!-- Öğrenci sayısı -->
+                <StackPanel Grid.Column="3" Orientation="Horizontal"
+                            HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Foreground="{StaticResource TextMuted}" FontSize="12">
+                        <Run Text="Toplam "/>
+                        <Run Text="{Binding Ogrenciler.Count, Mode=OneWay}"
+                             Foreground="{StaticResource Accent}" FontWeight="SemiBold"/>
+                        <Run Text=" öğrenci"/>
+                    </TextBlock>
+                </StackPanel>
+
+                <Button Grid.Column="4" Content="↻  Yenile"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{Binding YukleCommand}"
+                        Height="36" Padding="14,0"/>
+            </Grid>
+        </Border>
+
+        <!-- DataGrid -->
+        <Border Grid.Row="4"
+                Background="{StaticResource BgCard}"
+                BorderBrush="{StaticResource Border}"
+                BorderThickness="1" CornerRadius="12"
+                Padding="0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <DataGrid Grid.Row="0"
+                          Style="{StaticResource ModernDataGrid}"
+                          ItemsSource="{Binding Ogrenciler}"
+                          SelectedItem="{Binding SeciliOgrenci}"
+                          IsReadOnly="True">
+                    <DataGrid.Columns>
+
+                        <DataGridTextColumn Header="ID"
+                                            Binding="{Binding Id}"
+                                            Width="55">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{StaticResource TextMuted}"/>
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                    <Setter Property="Margin" Value="12,0,0,0"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="AD SOYAD"
+                                            Binding="{Binding TamAd}"
+                                            Width="200">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                    <Setter Property="Margin" Value="12,0,0,0"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="KULLANICI ADI"
+                                            Binding="{Binding KullaniciAdi}"
+                                            Width="160">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                    <Setter Property="Margin" Value="12,0,0,0"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="ODA"
+                                            Binding="{Binding OdaNo}"
+                                            Width="80">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                    <Setter Property="Margin" Value="12,0,0,0"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="KAYIT TARİHİ"
+                                            Binding="{Binding KayitTarihi, StringFormat=dd.MM.yyyy}"
+                                            Width="120">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                    <Setter Property="Margin" Value="12,0,0,0"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <!-- Durum badge -->
+                        <DataGridTemplateColumn Header="DURUM" Width="90">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border HorizontalAlignment="Center"
+                                            CornerRadius="20" Padding="10,4"
+                                            Margin="0,6">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Background"      Value="#1A3D2B"/>
+                                                <Setter Property="BorderBrush"     Value="{StaticResource Success}"/>
+                                                <Setter Property="BorderThickness" Value="1"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding AktifMi}" Value="False">
+                                                        <Setter Property="Background"  Value="#3D1A1A"/>
+                                                        <Setter Property="BorderBrush" Value="{StaticResource Danger}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <TextBlock FontSize="11" FontWeight="SemiBold"
+                                                   HorizontalAlignment="Center">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Text"       Value="Aktif"/>
+                                                    <Setter Property="Foreground" Value="{StaticResource Success}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding AktifMi}" Value="False">
+                                                            <Setter Property="Text"       Value="Pasif"/>
+                                                            <Setter Property="Foreground" Value="{StaticResource Danger}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- İşlem butonları -->
+                        <DataGridTemplateColumn Header="İŞLEM" Width="150">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal"
+                                                VerticalAlignment="Center"
+                                                Margin="8,0">
+                                        <Button Content="✏  Düzenle"
+                                                Style="{StaticResource GhostButton}"
+                                                Padding="10,5" FontSize="11"
+                                                Margin="0,0,6,0"
+                                                Click="BtnDuzenle_Click"/>
+                                        <Button Content="Sil"
+                                                Style="{StaticResource DangerButton}"
+                                                Padding="12,5" FontSize="11"
+                                                Command="{Binding DataContext.OgrenciSilCommand,
+                                                          RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <!-- Alt bilgi satırı -->
+                <Border Grid.Row="1"
+                        BorderBrush="{StaticResource Border}"
+                        BorderThickness="0,1,0,0"
+                        Padding="16,10">
+                    <Grid>
+                        <TextBlock Text="{Binding Mesaj}"
+                                   Foreground="{StaticResource Success}"
+                                   FontSize="12" VerticalAlignment="Center"/>
+                        <TextBlock HorizontalAlignment="Right"
+                                   VerticalAlignment="Center"
+                                   FontSize="11"
+                                   Foreground="{StaticResource TextMuted}">
+                            <Run Text="{Binding Ogrenciler.Count, Mode=OneWay}"/>
+                            <Run Text=" kayıt listeleniyor"/>
+                        </TextBlock>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

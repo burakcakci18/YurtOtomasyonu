@@ -1,0 +1,108 @@
+﻿<UserControl x:Class="YurtOtomasyonu.WPF.Views.AdminViews.AdminPanelView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:adminVm="clr-namespace:YurtOtomasyonu.WPF.ViewModels.AdminViewModels"
+             xmlns:adminViews="clr-namespace:YurtOtomasyonu.WPF.Views.AdminViews">
+
+
+    <Grid Background="{StaticResource BgPrimary}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ── Sidebar ── -->
+        <Border Grid.Column="0"
+                Background="{StaticResource BgSecondary}"
+                BorderBrush="{StaticResource Border}"
+                BorderThickness="0,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Logo -->
+                <StackPanel Grid.Row="0" Margin="16,24,16,24">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="32" Height="32" CornerRadius="8"
+                                Background="{StaticResource AccentDim}"
+                                BorderBrush="{StaticResource Accent}" BorderThickness="1"
+                                Margin="0,0,10,0">
+                            <TextBlock Text="🏠" FontSize="16"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="YurtApp" FontSize="14" FontWeight="Bold"
+                                       Foreground="{StaticResource TextPrimary}"/>
+                            <TextBlock Text="Admin Paneli" FontSize="10"
+                                       Foreground="{StaticResource TextSecondary}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Nav menü -->
+                <StackPanel Grid.Row="1" Margin="12,0">
+                    <TextBlock Text="MENÜ" Style="{StaticResource MutedText}"
+                               Margin="8,0,0,8" FontWeight="SemiBold"/>
+
+                    <Button x:Name="BtnOgrenciler"
+                            Content="👤  Öğrenciler"
+                            Style="{StaticResource NavButton}"
+                            Click="BtnOgrenciler_Click"
+                            Margin="0,2"/>
+
+                    <Button x:Name="BtnOdalar"
+                            Content="🚪  Odalar"
+                            Style="{StaticResource NavButton}"
+                            Click="BtnOdalar_Click"
+                            Margin="0,2"/>
+
+                    <Button x:Name="BtnKayitlar"
+                            Content="📋  Oda Kayıtları"
+                            Style="{StaticResource NavButton}"
+                            Click="BtnKayitlar_Click"
+                            Margin="0,2"/>
+
+                    <Button x:Name="BtnYoklama"
+                            Content="✅  Yoklama"
+                            Style="{StaticResource NavButton}"
+                            Click="BtnYoklama_Click"
+                            Margin="0,2"/>
+                </StackPanel>
+
+                <!-- Alt: Kullanıcı bilgisi + çıkış -->
+                <Border Grid.Row="2"
+                        BorderBrush="{StaticResource Border}" BorderThickness="0,1,0,0"
+                        Padding="16">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <Border Width="32" Height="32" CornerRadius="16"
+                                    Background="{StaticResource AccentDim}" Margin="0,0,10,0">
+                                <TextBlock Text="A" FontSize="14" FontWeight="Bold"
+                                           Foreground="{StaticResource Accent}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding KullaniciAdi}"
+                                           Foreground="{StaticResource TextPrimary}"
+                                           FontSize="12" FontWeight="SemiBold"/>
+                                <TextBlock Text="Administrator"
+                                           Foreground="{StaticResource TextSecondary}"
+                                           FontSize="10"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Button Content="Çıkış Yap"
+                                Style="{StaticResource GhostButton}"
+                                Click="BtnCikis_Click"
+                                HorizontalAlignment="Stretch"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- ── İçerik alanı ── -->
+        <ContentControl Grid.Column="1" x:Name="IcerikAlani"/>
+    </Grid>
+</UserControl>

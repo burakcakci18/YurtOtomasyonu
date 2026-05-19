@@ -1,0 +1,192 @@
+﻿<UserControl x:Class="YurtOtomasyonu.WPF.Views.OgrenciViews.OgrenciAnasayfaView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28">
+
+            <!-- Karşılama -->
+            <TextBlock FontSize="22" FontWeight="Bold"
+                       Foreground="{StaticResource TextPrimary}"
+                       Margin="0,0,0,4">
+                <Run Text="Merhaba, "/>
+                <Run Text="{Binding TamAd}" Foreground="{StaticResource Accent}"/>
+                <Run Text=" 👋"/>
+            </TextBlock>
+            <TextBlock Text="Yurt durumunuza genel bakış"
+                       Foreground="{StaticResource TextSecondary}"
+                       FontSize="13" Margin="0,0,0,28"/>
+
+            <!-- Özet kartlar -->
+            <UniformGrid Rows="1" Columns="3" Margin="0,0,0,24">
+
+                <!-- Oda Kartı -->
+                <Border Style="{StaticResource Card}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <Border Width="36" Height="36" CornerRadius="10"
+                                    Background="{StaticResource AccentDim}">
+                                <TextBlock Text="🚪" FontSize="18"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Text="Odam" FontSize="13"
+                                       Foreground="{StaticResource TextSecondary}"
+                                       VerticalAlignment="Center" Margin="12,0,0,0"/>
+                        </StackPanel>
+                        <TextBlock FontSize="28" FontWeight="Bold"
+                                   Foreground="{StaticResource TextPrimary}">
+                            <TextBlock.Text>
+                                <Binding Path="OdaNo" FallbackValue="—"/>
+                            </TextBlock.Text>
+                        </TextBlock>
+                        <TextBlock FontSize="12"
+                                   Foreground="{StaticResource TextSecondary}"
+                                   Margin="0,4,0,0">
+                            <TextBlock.Text>
+                                <Binding Path="KayitDurumu" FallbackValue="Kayıt yok"/>
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <!-- Yoklama Kartı -->
+                <Border Style="{StaticResource Card}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <Border Width="36" Height="36" CornerRadius="10"
+                                    Background="#1A3D2B">
+                                <TextBlock Text="✅" FontSize="18"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Text="Bugün" FontSize="13"
+                                       Foreground="{StaticResource TextSecondary}"
+                                       VerticalAlignment="Center" Margin="12,0,0,0"/>
+                        </StackPanel>
+                        <TextBlock FontSize="22" FontWeight="Bold">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="Verilmedi"/>
+                                    <Setter Property="Foreground" Value="{StaticResource Danger}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding BugunYoklamaVerildi}" Value="True">
+                                            <Setter Property="Text" Value="Verildi ✓"/>
+                                            <Setter Property="Foreground" Value="{StaticResource Success}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <TextBlock Text="Yoklama durumu" FontSize="12"
+                                   Foreground="{StaticResource TextSecondary}"
+                                   Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Son 30 gün -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <Border Width="36" Height="36" CornerRadius="10"
+                                    Background="#1A2B3D">
+                                <TextBlock Text="📊" FontSize="18"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Text="30 Gün" FontSize="13"
+                                       Foreground="{StaticResource TextSecondary}"
+                                       VerticalAlignment="Center" Margin="12,0,0,0"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding SonOtuzGunVar, StringFormat={}{0} Gün}"
+                                   FontSize="28" FontWeight="Bold"
+                                   Foreground="{StaticResource Info}"/>
+                        <TextBlock Text="Yoklama var" FontSize="12"
+                                   Foreground="{StaticResource TextSecondary}"
+                                   Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+            </UniformGrid>
+
+            <!-- Yoklama ver butonu (sadece verilmediyse göster) -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,24"
+                    Visibility="{Binding BugunYoklamaVerildi,
+                                 Converter={StaticResource BoolToInverseVisibilityConverter}}">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="Bugünün Yoklaması Bekleniyor"
+                                   Style="{StaticResource SectionTitle}" Margin="0,0,0,4"/>
+                        <TextBlock Foreground="{StaticResource TextSecondary}" FontSize="13">
+                            <Run Text="{Binding Bugun, StringFormat=dd.MM.yyyy, Mode=OneWay}"/>
+                            <Run Text="— Yoklama henüz verilmedi."/>
+                        </TextBlock>
+                    </StackPanel>
+                    <Button Content="✅  Yoklama Ver"
+                            Style="{StaticResource PrimaryButton}"
+                            Command="{Binding YoklamaVerCommand}"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Height="42" Padding="20,0"/>
+                </Grid>
+            </Border>
+
+            <!-- Son yoklamalar mini tablo -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Son Yoklamalar" Style="{StaticResource SectionTitle}"
+                               Margin="0,0,0,16"/>
+                    <DataGrid Style="{StaticResource ModernDataGrid}"
+                              ItemsSource="{Binding SonYoklamalar}"
+                              MaxHeight="240">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Tarih"
+                                                Binding="{Binding Tarih, StringFormat=dd.MM.yyyy}"
+                                                Width="120"/>
+                            <DataGridTemplateColumn Header="Durum" Width="110">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border HorizontalAlignment="Left"
+                                                CornerRadius="20" Padding="10,3">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Durum}" Value="Var">
+                                                            <Setter Property="Background" Value="#1A3D2B"/>
+                                                            <Setter Property="BorderBrush" Value="{StaticResource Success}"/>
+                                                            <Setter Property="BorderThickness" Value="1"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Durum}" Value="Yok">
+                                                            <Setter Property="Background" Value="#3D1A1A"/>
+                                                            <Setter Property="BorderBrush" Value="{StaticResource Danger}"/>
+                                                            <Setter Property="BorderThickness" Value="1"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Durum}" Value="Izinli">
+                                                            <Setter Property="Background" Value="#1A2B3D"/>
+                                                            <Setter Property="BorderBrush" Value="{StaticResource Info}"/>
+                                                            <Setter Property="BorderThickness" Value="1"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Durum}" Value="Gecikti">
+                                                            <Setter Property="Background" Value="#3D2F1A"/>
+                                                            <Setter Property="BorderBrush" Value="{StaticResource Warning}"/>
+                                                            <Setter Property="BorderThickness" Value="1"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <TextBlock Text="{Binding DurumText}"
+                                                       FontSize="11" FontWeight="SemiBold"
+                                                       Foreground="{StaticResource TextPrimary}"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="Not" Binding="{Binding Not}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

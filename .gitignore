@@ -1,0 +1,27 @@
+## Visual Studio Tooling
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## Build RESULTS (Derleme Sonuçları)
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+x64/
+x86/
+build/
+binstar/
+# Katmanların içindeki bin ve obj klasörlerini yakalar
+**/bin/
+**/obj/
+
+## Package Management (NuGet Paketleri)
+packages/
+*.nuget.props
+*.nuget.targets
+
+## OS generated files (İşletim sistemi dosyaları)
+.DS_Store
+Thumbs.db

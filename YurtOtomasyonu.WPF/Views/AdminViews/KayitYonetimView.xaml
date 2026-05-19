@@ -1,0 +1,156 @@
+﻿<UserControl x:Class="YurtOtomasyonu.WPF.Views.AdminViews.KayitYonetimView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Margin="28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Başlık -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="Oda Kayıt Yönetimi" Style="{StaticResource PageTitle}"/>
+            <TextBlock Text="Öğrencilere oda ata veya mevcut kayıtları görüntüle"
+                       Foreground="{StaticResource TextSecondary}" FontSize="13" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="320"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Sol: Aktif Kayıtlar tablosu -->
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="Aktif Kayıtlar"
+                           Style="{StaticResource SectionTitle}" Margin="0,0,0,12"/>
+
+                <Border Grid.Row="1" Style="{StaticResource Card}" Padding="0">
+                    <DataGrid Style="{StaticResource ModernDataGrid}"
+                              ItemsSource="{Binding AktifKayitlar}"
+                              IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Öğrenci"
+                                                Binding="{Binding OgrenciAdi}" Width="180"/>
+                            <DataGridTextColumn Header="Oda No"
+                                                Binding="{Binding OdaNo}" Width="80"/>
+                            <DataGridTextColumn Header="Başlangıç"
+                                                Binding="{Binding BaslangicTarihi, StringFormat=dd.MM.yyyy}"
+                                                Width="110"/>
+                            <DataGridTemplateColumn Header="Durum" Width="90">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource BadgeSuccess}"
+                                                HorizontalAlignment="Center">
+                                            <TextBlock Text="Aktif" FontSize="11"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{StaticResource Success}"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="Not"
+                                                Binding="{Binding Not}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+            </Grid>
+
+            <!-- Sağ: İşlem paneli -->
+            <StackPanel Grid.Column="2">
+
+                <!-- Oda Ata -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                            <Border Width="4" CornerRadius="2"
+                                    Background="{StaticResource Accent}"
+                                    Margin="0,0,10,0"/>
+                            <TextBlock Text="Oda Ata" Style="{StaticResource SectionTitle}"/>
+                        </StackPanel>
+
+                        <TextBlock Text="KAYITSIZ ÖĞRENCİ" Style="{StaticResource LabelStyle}"/>
+                        <ComboBox Style="{StaticResource ModernComboBox}"
+                                  ItemsSource="{Binding KaydisizOgrenciler}"
+                                  SelectedItem="{Binding SeciliOgrenci}"
+                                  DisplayMemberPath="TamAd"
+                                  Height="40" Margin="0,0,0,12"/>
+
+                        <TextBlock Text="BOŞ ODA" Style="{StaticResource LabelStyle}"/>
+                        <ComboBox Style="{StaticResource ModernComboBox}"
+                                  ItemsSource="{Binding BosOdalar}"
+                                  SelectedItem="{Binding SeciliOda}"
+                                  Height="40" Margin="0,0,0,16">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding OdaNo}"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{StaticResource TextPrimary}"
+                                                   Width="60"/>
+                                        <TextBlock Text=" — "
+                                                   Foreground="{StaticResource TextMuted}"/>
+                                        <TextBlock Text="{Binding DolulukText}"
+                                                   Foreground="{StaticResource TextSecondary}"/>
+                                        <TextBlock Text=" kişi"
+                                                   Foreground="{StaticResource TextMuted}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+
+                        <Button Content="✅  Oda Ata"
+                                Style="{StaticResource PrimaryButton}"
+                                Command="{Binding OdaAtaCommand}"
+                                Height="42"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Odadan Çıkar — SeciliBirakKayit'e bind -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                            <Border Width="4" CornerRadius="2"
+                                    Background="{StaticResource Danger}"
+                                    Margin="0,0,10,0"/>
+                            <TextBlock Text="Odadan Çıkar"
+                                       Style="{StaticResource SectionTitle}"/>
+                        </StackPanel>
+
+                        <TextBlock Text="KAYITLI ÖĞRENCİ SEÇ"
+                                   Style="{StaticResource LabelStyle}"/>
+                        <!-- AktifKayitlar listesinden seçim, OdaKayitModel tipinde -->
+                        <ComboBox Style="{StaticResource ModernComboBox}"
+                                  ItemsSource="{Binding AktifKayitlar}"
+                                  SelectedItem="{Binding SeciliBirakKayit}"
+                                  DisplayMemberPath="OgrenciAdi"
+                                  Height="40" Margin="0,0,0,16"/>
+
+                        <Button Content="🚪  Odadan Çıkar"
+                                Style="{StaticResource DangerButton}"
+                                Command="{Binding OdaBirakCommand}"
+                                Height="42"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Mesaj -->
+                <Border CornerRadius="8" Padding="14,10" Margin="0,12,0,0"
+                        Background="{StaticResource BgCard}"
+                        BorderBrush="{StaticResource Border}" BorderThickness="1"
+                        Visibility="{Binding Mesaj,
+                                     Converter={StaticResource StringToVisibilityConverter}}">
+                    <TextBlock Text="{Binding Mesaj}"
+                               Foreground="{StaticResource Success}"
+                               FontSize="12" TextWrapping="Wrap"/>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>
